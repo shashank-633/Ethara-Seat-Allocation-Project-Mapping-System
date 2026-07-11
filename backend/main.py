@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from threading import Thread
 
 from database import engine, Base
 from routers import employees, projects, seats, dashboard, ai
@@ -42,6 +43,25 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
+
+SEEDING = False
+
+
+@app.post("/seed-data")
+def seed_data():
+    global SEEDING
+    if SEEDING:
+        raise HTTPException(status_code=409, detail="Seeding already in progress")
+    SEEDING = True
+    try:
+        from seed_data import seed_database
+        seed_database()
+        return {"message": "Database seeded successfully"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        SEEDING = False
 
 
 if __name__ == "__main__":

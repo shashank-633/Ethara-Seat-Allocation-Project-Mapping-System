@@ -19,8 +19,8 @@ PROJECT_NAMES = [
 
 FLOORS = [1, 2, 3, 4, 5]
 ZONES = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
-BAYS_PER_ZONE = 4
-SEATS_PER_BAY = 6
+BAYS_PER_ZONE = 12
+SEATS_PER_BAY = 10
 
 DEPARTMENTS = [
     "Engineering", "Product", "Design", "Marketing", "Sales",
@@ -97,6 +97,7 @@ def seed_database():
     active_employees = [e for e in employees if e.status == "Active"]
     random.shuffle(seats)
 
+    seat_count = len(seats)
     allocated_employees = active_employees[:4800]
     reserved_seats = seats[4800:4900]
     available_seats = seats[4900:]

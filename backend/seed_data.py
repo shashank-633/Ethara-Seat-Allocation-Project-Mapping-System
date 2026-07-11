@@ -77,7 +77,7 @@ def seed_database():
     seats = []
     seat_id = 0
     for floor in FLOORS:
-        for zone in ZONES[:8]:
+        for zone in ZONES:
             for bay in range(1, BAYS_PER_ZONE + 1):
                 for seat_num in range(1, SEATS_PER_BAY + 1):
                     seat_id += 1

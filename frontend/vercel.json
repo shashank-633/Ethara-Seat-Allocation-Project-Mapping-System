@@ -1,0 +1,12 @@
+{
+  "framework": "nextjs",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "envVars": {
+    "NEXT_PUBLIC_API_URL": {
+      "description": "Backend API base URL",
+      "value": "https://ethara-seat-allocation-api.onrender.com"
+    }
+  }
+}
